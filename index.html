@@ -957,39 +957,32 @@
             submitBtn.textContent = 'جاري إرسال طلبك...';
             statusMessage.style.display = 'none';
 
-            try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify(payload)
-                });
+            
+try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+    });
 
-                if (!response.ok) {
-                    throw new Error('فشل الاتصال بالخادم');
-                }
+    statusMessage.className = 'status-msg status-success';
+    statusMessage.style.display = 'block';
+    statusMessage.innerHTML =
+        'تم إرسال طلبك. شكراً لثقتك في <strong>MADA STORE</strong>. سنتصل بك هاتفياً لتأكيد الطلب.';
 
-                const result = await response.json();
+    orderForm.reset();
+    calculateOrder();
 
-                if (result.status === 'success') {
-                    statusMessage.className = 'status-msg status-success';
-                    statusMessage.style.display = 'block';
-                    statusMessage.innerHTML = 'تم استلام طلبك بنجاح! شكراً لثقتك في <strong>MADA STORE</strong>. سنتصل بك هاتفياً لتأكيد الطلب.';
-                    orderForm.reset();
-                    calculateOrder();
-                } else {
-                    throw new Error(result.message || 'حدث خطأ أثناء تسجيل الطلب');
-                }
-            } catch (error) {
-                statusMessage.className = 'status-msg status-error';
-                statusMessage.style.display = 'block';
-                statusMessage.textContent = 'تعذر إرسال الطلب حالياً. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.';
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'تأكيد الطلب الآن';
-            }
-        });
-    </script>
-</body>
-</html>
+} catch (error) {
+    statusMessage.className = 'status-msg status-error';
+    statusMessage.style.display = 'block';
+    statusMessage.textContent =
+        'تعذر إرسال الطلب. تحقق من اتصال الإنترنت وحاول مجدداً.';
+
+} finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'تأكيد الطلب الآن';
+}
