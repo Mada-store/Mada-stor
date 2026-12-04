@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>تم استلام طلبكم بنجاح | MADA STORE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%23f5d774'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #08080a;
+      --bg-surface: #111115;
+      --bg-elevated: #17171d;
+      --gold: #d4af37;
+      --gold-bright: #f5d774;
+      --gold-dim: #9e7b17;
+      --white: #ffffff;
+      --border-gold: rgba(212, 175, 55, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image: radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 52%);
+    }
+
+    .confirm-card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .check-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+      color: #08080a;
+      font-size: 2.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+    }
+
+    .brand-title {
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+    }
+
+    .confirm-lines {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 26px;
+    }
+
+    .confirm-lines li {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .btn-return {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dim));
+      color: #08080a;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 14px 30px;
+      border-radius: 13px;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.24);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-return:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+  </style>
+</head>
+<body>
+  <main class="confirm-card">
+    <div class="check-circle" aria-hidden="true">✓</div>
+    <div class="brand-title">MADA STORE</div>
+    <h1>شكراً لثقتكم في MADA STORE!</h1>
+    <ul class="confirm-lines">
+      <li>شكراً لثقتكم في MADA STORE!</li>
+      <li>تم استلام طلبكم بنجاح.</li>
+      <li>سنتصل بكم هاتفياً لتأكيد الطلب.</li>
+      <li>شكراً لاختياركم MADA STORE.</li>
+    </ul>
+    <a href="index.html" class="btn-return">العودة إلى المتجر</a>
+  </main>
+</body>
+</html>
