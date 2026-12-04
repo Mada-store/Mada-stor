@@ -958,20 +958,40 @@
             statusMessage.style.display = 'none';
 
             
+
 try {
-    await fetch(GOOGLE_SCRIPT_URL, {
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: {
             'Content-Type': 'text/plain;charset=utf-8'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+            name: payload.fullName,
+            phone: payload.phone,
+            wilaya: payload.wilaya,
+            commune: payload.commune,
+            address: payload.address,
+            quantity: payload.quantity,
+            delivery: payload.deliveryType,
+            productPrice: 3500,
+            shipping: calc.shippingFee,
+            total: calc.total,
+            notes: payload.notes
+        })
     });
+
+    const result = await response.json();
+
+    if (result.status !== 'success') {
+        throw new Error(result.message || 'لم يتم تسجيل الطلب');
+    }
 
     statusMessage.className = 'status-msg status-success';
     statusMessage.style.display = 'block';
     statusMessage.innerHTML =
-        'تم إرسال طلبك. شكراً لثقتك في <strong>MADA STORE</strong>. سنتصل بك هاتفياً لتأكيد الطلب.';
+        'تم استلام طلبك بنجاح! رقم الطلب: ' +
+        result.order +
+        ' — شكراً لثقتك في <strong>MADA STORE</strong>.';
 
     orderForm.reset();
     calculateOrder();
@@ -980,8 +1000,7 @@ try {
     statusMessage.className = 'status-msg status-error';
     statusMessage.style.display = 'block';
     statusMessage.textContent =
-        'تعذر إرسال الطلب. تحقق من اتصال الإنترنت وحاول مجدداً.';
-
+        'تعذر تأكيد تسجيل الطلب. يرجى المحاولة مجدداً.';
 } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'تأكيد الطلب الآن';
