@@ -961,9 +961,11 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhW5a6hWecML
 
             
 
+
 try {
     const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
+        mode: 'no-cors',
         headers: {
             'Content-Type': 'text/plain;charset=utf-8'
         },
@@ -982,18 +984,10 @@ try {
         })
     });
 
-    const result = await response.json();
-
-    if (result.status !== 'success') {
-        throw new Error(result.message || 'لم يتم تسجيل الطلب');
-    }
-
     statusMessage.className = 'status-msg status-success';
     statusMessage.style.display = 'block';
     statusMessage.innerHTML =
-        'تم استلام طلبك بنجاح! رقم الطلب: ' +
-        result.order +
-        ' — شكراً لثقتك في <strong>MADA STORE</strong>.';
+        'تم إرسال طلبك. سنتصل بك هاتفياً لتأكيد الطلب.';
 
     orderForm.reset();
     calculateOrder();
@@ -1002,7 +996,7 @@ try {
     statusMessage.className = 'status-msg status-error';
     statusMessage.style.display = 'block';
     statusMessage.textContent =
-        'تعذر تأكيد تسجيل الطلب. يرجى المحاولة مجدداً.';
+        'تعذر إرسال الطلب. تحقق من الإنترنت وحاول مجدداً.';
 } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'تأكيد الطلب الآن';
